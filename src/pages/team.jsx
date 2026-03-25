@@ -3,24 +3,6 @@ import { motion } from 'framer-motion';
 import { Zap, Star } from "lucide-react";
 
 export default function Teams() {
-
-  const container = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.08 } }
-  };
-
-  const letter = {
-    hidden: { opacity: 0, y: 50, scale: 0.8 },
-    show: { 
-      opacity: 1, 
-      y: 0, 
-      scale: 1, 
-      transition: { type: "spring", stiffness: 300, damping: 15 }
-    }
-  };
-
-  const title = "ELITE";
-
   const eliteTeams = [
     {
       name: "AlgoWarriors",
@@ -32,6 +14,7 @@ export default function Teams() {
       rank: 2,
       order: "order-2 md:order-1",
       image: "/gallery/prizes/price2.jpg",
+      featured: false
     },
     {
       name: "BLOCK BUSTERS",
@@ -55,201 +38,161 @@ export default function Teams() {
       rank: 3,
       order: "order-3 md:order-3",
       image: "/gallery/prizes/price3.jpg",
+      featured: false
     },
   ];
 
-  const teams = [
-    { name: "The Logic Loopers", lead: "GURU DHARSHINI M", tasks: "Rank 4", points: 75582 },
-    { name: "Tech Titans", lead: "Mahmoodha S", tasks: "Rank 5", points: 62505 },
-    { name: "DATANYX", lead: "DEEPIKAA K S", tasks: "Rank 6", points: 54881 },
-    { name: "Infinity-V", lead: "Srilekha K S", tasks: "Rank 7", points: 50434 },
-    { name: "AK07", lead: "Arockia antrina A", tasks: "Rank 8", points: 39140 },
-    { name: "Code Ninjas", lead: "RAMYA P", tasks: "Rank 9", points: 31018 },
-    { name: "Loopers", lead: "S.priyanka", tasks: "Rank 10", points: 20690 },
+  const leaderboardTeams = [
+    { name: "The Logic Loopers", lead: "GURU DHARSHINI M", tasks: "Rank 4", points: 75582, rank: "#4" },
+    { name: "Tech Titans", lead: "Mahmoodha S", tasks: "Rank 5", points: 62505, rank: "#5" },
+    { name: "DATANYX", lead: "DEEPIKAA K S", tasks: "Rank 6", points: 54881, rank: "#6" },
+    { name: "Infinity-V", lead: "Srilekha K S", tasks: "Rank 7", points: 50434, rank: "#7" },
+    { name: "AK07", lead: "Arockia antrina A", tasks: "Rank 8", points: 39140, rank: "#8" },
+    { name: "Code Ninjas", lead: "RAMYA P", tasks: "Rank 9", points: 31018, rank: "#9" },
+    { name: "Loopers", lead: "S.priyanka", tasks: "Rank 10", points: 20690, rank: "#10" },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1, 
-      transition: { staggerChildren: 0.15, delayChildren: 0.2 } 
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: -50 },
-    visible: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 120 } }
-  };
-
-  const splitText = (text) => text.split("");
-
   return (
-    <section className="py-24 bg-[#eaf4ff] text-slate-900 relative overflow-hidden font-sans">
-
-      {/* GRID BACKGROUND */}
-      <div 
-        className="absolute inset-0 opacity-[0.02] pointer-events-none"
-        style={{ 
-          backgroundImage: `linear-gradient(#004aad 1px, transparent 1px), linear-gradient(90deg, #004aad 1px, transparent 1px)`, 
-          backgroundSize: '40px 40px' 
-        }} 
+    <section id="teams" className="py-24 bg-white text-slate-900 relative overflow-hidden font-sans border-b-0">
+      
+      {/* Background Grid Pattern */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{ backgroundImage: `linear-gradient(#004aad 1px, transparent 1px), linear-gradient(90deg, #004aad 1px, transparent 1px)`, backgroundSize: '40px 40px' }} 
       />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-
-        {/* HEADER */}
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="mb-20 text-center md:text-left"
-        >
-          <div className="flex items-center justify-center md:justify-start gap-2 mb-3">
-            <motion.div
-              animate={{ rotate: [0, 15, -15, 0] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-            >
+        
+        {/* HEADER SECTION */}
+        <div className="mb-20 text-left">
+          <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full bg-white border border-slate-200 shadow-sm">
+            <motion.div animate={{ rotate: [0, 15, -15, 0] }} transition={{ repeat: Infinity, duration: 2 }}>
               <Star size={14} className="text-[#004aad] fill-[#004aad]" />
             </motion.div>
-
-            <h2 className="text-[#004aad] uppercase tracking-[0.3em] font-bold text-[11px]">
-              Live Standings
+            <h2 className="text-slate-900 uppercase tracking-[0.2em] font-bold text-[11px]">
+              Live Hackathon Standings
             </h2>
           </div>
 
-          <motion.h1
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            className="text-5xl md:text-6xl font-black tracking-tighter uppercase text-slate-900 flex flex-wrap justify-center md:justify-start items-baseline"
-          >
-            {splitText(title).map((char, i) => (
-              <motion.span key={i} variants={letter} className="inline-block">
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
-            <span className="ml-4 text-[#004aad] font-black tracking-tighter flex">
-              {splitText("Squadrons").map((char, i) => (
-                <motion.span key={i} variants={letter}>
-                  {char}
+          <div className="text-5xl md:text-6xl font-black tracking-tighter uppercase leading-none flex flex-wrap items-baseline gap-x-4">
+            <div className="flex">
+              {["E", "L", "I", "T", "E"].map((letter, i) => (
+                <motion.span
+                  key={`elite-${i}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.04 }}
+                  className="inline-block text-slate-900"
+                >
+                  {letter}
                 </motion.span>
               ))}
-            </span>
-          </motion.h1>
+            </div>
+
+            {/* SQUADRONS (Radial Blue Gradient Applied Here) */}
+            <div className="flex">
+              {["S", "Q", "U", "A", "D", "R", "O", "N", "S"].map((letter, i) => (
+                <motion.span
+                  key={`squad-${i}`}
+                  initial={{ opacity: 0, y: 20, scale: 0.8 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + i * 0.04 }}
+                  className="inline-block bg-[radial-gradient(circle,_#2563eb_0%,_#1e3a8a_40%,_#0b1f5e_100%)] bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(37,99,235,0.3)]"
+                >
+                  {letter}
+                </motion.span>
+              ))}
+            </div>
+          </div>
 
           <motion.div 
-            initial={{ width: 0 }}
-            whileInView={{ width: "80px" }}
-            transition={{ duration: 1 }}
-            className="h-1.5 bg-[#004aad] mt-4 rounded-full"
+            initial={{ width: 0 }} 
+            whileInView={{ width: "130px" }} 
+            transition={{ duration: 1, ease: "easeOut" }} 
+            className="h-[6px] bg-[#004aad] mt-8 rounded-full" 
           />
-        </motion.div>
-
-        {/* ELITE TEAMS CARDS */}
-<div className="flex flex-col md:flex-row items-end justify-center gap-6 lg:gap-8 mb-32">
-  {eliteTeams.map((team, index) => (
-    <motion.div
-      key={index}
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.2 }}
-      whileHover={{ scale: 1.05, y: team.featured ? -8 : -5 }}
-      className={`relative flex flex-col items-center p-6 rounded-[40px] w-full md:w-1/3 transition-all group
-        ${team.order}
-        ${team.featured 
-          ? "bg-white min-h-[540px] shadow-[0_25px_60px_rgba(0,74,173,0.15)] z-10" 
-          : "bg-slate-50/80 backdrop-blur-sm min-h-[500px] shadow-sm"
-        }`}
-    >
-      {team.image && (
-        <motion.div className={`w-full ${team.featured ? "h-64" : "h-56"} mb-6 overflow-hidden rounded-[20px]`}>
-          <img src={team.image} className="w-full h-full object-cover" />
-        </motion.div>
-      )}
-
-      {/* Team Name */}
-      <h2 className={`text-3xl font-black text-center mb-2 uppercase tracking-tight text-slate-800`}>
-        {team.name}
-      </h2>
-
-      {/* Mentor */}
-      <p className="text-[#004aad] text-xs font-bold tracking-widest uppercase mb-6 text-center">
-        {team.mentor}
-      </p>
-
-      <div className="w-full h-[1px] bg-slate-200/50 mb-8" />
-
-      {/* Lead & Members */}
-      <div className="space-y-2 text-center mb-8">
-        <p className="text-slate-500 text-sm font-semibold">Lead: {team.lead}</p>
-        <p className="text-slate-400 text-xs italic px-4">{team.member}</p>
-      </div>
-
-      {/* Points & Rank */}
-      <div className="grid grid-cols-2 gap-4 w-full mt-auto">
-        {/* Points card stays normal */}
-        <div className="text-center bg-white p-4 rounded-3xl shadow-sm">
-          <p className="text-xl font-black text-[#004aad]">{team.points.toLocaleString()}</p>
-          <p className="text-[9px] uppercase tracking-widest text-slate-400 font-bold">PTS</p>
         </div>
 
-        {/* Rank card changes blue on hover */}
-       {/* Rank card changes blue on hover for Rank 1,2,3 */}
-<div className={`text-center p-4 rounded-3xl shadow-sm transition-all duration-300 
-    ${team.rank <= 3 ? "bg-white group-hover:bg-[#004aad] group-hover:text-white" : "bg-white"}`}>
-  <p className={`text-xs font-black uppercase ${team.rank <= 3 ? "text-[#004aad] group-hover:text-white" : "text-[#004aad]"}`}>
-    {team.tasks}
-  </p>
-  <p className={`text-[9px] uppercase tracking-widest font-bold ${team.rank <= 3 ? "text-slate-400 group-hover:text-white" : "text-slate-400"}`}>
-    Status
-  </p>
-</div>
-      </div>
-    </motion.div>
-  ))}
-</div>
-
-        {/* LEADERBOARD */}
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="max-w-5xl mx-auto space-y-4"
-        >
-          <motion.div 
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-4 mb-6"
-          >
-            <h2 className="text-3xl font-black tracking-tight text-slate-800 uppercase">Leaderboard</h2>
-          </motion.div>
-
-          {teams.map((team, index) => (
+        {/* ELITE TEAMS CARDS */}
+        <div className="flex flex-col md:flex-row items-end justify-center gap-8 lg:gap-10 mb-32">
+          {eliteTeams.map((team, index) => (
             <motion.div
               key={index}
-              variants={itemVariants}
-              whileHover={{ scale: 1.03, x: 5, boxShadow: "0 8px 25px rgba(0,74,173,0.2)" }}
-              className="group flex items-center justify-between bg-white px-8 py-5 rounded-2xl border border-slate-100 transition-all cursor-default shadow-sm"
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.2 }}
+              whileHover={{ y: -15 }} 
+              className={`group relative p-[2px] rounded-[40px] w-full md:w-1/3 transition-all duration-500 ${team.order}`}
             >
-              <div className="flex items-center gap-8">
-                <span
-                  className={`text-xl font-black w-12 text-slate-200 transition-all duration-300 rounded-full px-2 py-1
-                    group-hover:bg-[#004aad]/20 group-hover:text-[#004aad]`}
-                >
-                  #{index + 4}
-                </span>
+              <div className="absolute inset-0 rounded-[40px] bg-gradient-to-br from-[#0070f3] via-[#ffffff] to-[#004aad] opacity-0 group-hover:opacity-100 blur-[20px] transition-all duration-700 -z-10" />
+              <div className="absolute inset-0 rounded-[40px] bg-gradient-to-tr from-[#004aad] via-[#00c6ff] to-white opacity-10 group-hover:opacity-100 transition-all duration-500" />
+
+              <div className={`relative bg-white/95 backdrop-blur-sm rounded-[38px] p-6 flex flex-col items-center h-full border border-white/50 shadow-sm overflow-hidden transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(0,112,243,0.15)] ${
+                team.featured ? "min-h-[550px]" : "min-h-[510px]"
+              }`}>
+                <div className={`w-full ${team.featured ? "h-64" : "h-56"} mb-6 overflow-hidden rounded-[25px] bg-slate-100 relative group-hover:scale-[1.02] transition-transform duration-500`}>
+                  <img src={team.image} alt={team.name} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#004aad]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </div>
+
+                <h2 className="text-3xl font-black text-center mb-1 uppercase tracking-tight text-slate-800 group-hover:text-[#004aad] transition-colors">
+                  {team.name}
+                </h2>
+                <p className="text-[#004aad] text-[10px] font-bold tracking-widest uppercase mb-6 text-center">
+                  {team.mentor}
+                </p>
+
+                <div className="w-1/2 h-[1px] bg-slate-100 mb-6 group-hover:w-full transition-all duration-500" />
+
+                <div className="space-y-2 text-center mb-8">
+                  <p className="text-slate-500 text-sm font-semibold">Lead: {team.lead}</p>
+                  <p className="text-slate-400 text-[11px] italic font-medium">{team.member}</p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4 w-full mt-auto">
+                  <div className="text-center bg-slate-50/50 group-hover:bg-white p-4 rounded-3xl border border-slate-100 shadow-sm transition-all duration-300">
+                    <p className="text-xl font-black text-[#004aad]">{team.points.toLocaleString()}</p>
+                    <p className="text-[9px] uppercase tracking-widest text-slate-400 font-bold">Points</p>
+                  </div>
+                  <div className="text-center bg-slate-50/50 group-hover:bg-[#004aad] p-4 rounded-3xl border border-slate-100 shadow-sm transition-all duration-300 group-hover:border-transparent">
+                    <p className="text-xs font-black text-[#004aad] group-hover:text-white uppercase">{team.tasks}</p>
+                    <p className="text-[9px] uppercase tracking-widest text-slate-400 group-hover:text-blue-100 font-bold">Standing</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* LEADERBOARD SECTION */}
+        <div className="max-w-5xl mx-auto space-y-4">
+          <div className="flex items-center gap-4 mb-8">
+            <h2 className="text-3xl font-black tracking-tight text-slate-800 uppercase">Leaderboard</h2>
+          </div>
+
+          {leaderboardTeams.map((team, index) => (
+            <motion.div key={index} 
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: index * 0.1 }}
+              whileHover={{ x: 10, scale: 1.01 }}
+              className="group flex items-center justify-between bg-white px-8 py-5 rounded-[25px] border border-slate-100 transition-all cursor-default shadow-sm hover:shadow-md hover:border-[#004aad]/20 relative overflow-hidden"
+            >
+              <div className="flex items-center gap-6 relative z-10">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-xs font-black italic text-slate-400 group-hover:bg-[#004aad] group-hover:text-white group-hover:border-transparent transition-all duration-300">
+                  {team.rank}
+                </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-800 group-hover:text-[#004aad] transition-colors">
-                    {team.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium">Lead: {team.lead}</p>
+                  <h3 className="text-lg font-bold text-slate-800 group-hover:text-[#004aad] transition-colors uppercase">{team.name}</h3>
+                  <p className="text-xs text-slate-400 font-medium italic">Lead: {team.lead}</p>
                 </div>
               </div>
 
-              <div className="flex gap-12 text-right">
+              <div className="flex gap-12 text-right relative z-10">
                 <div className="hidden sm:block">
-                  <p className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mb-1">Position</p>
+                  <p className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mb-1">Status</p>
                   <div className="flex items-center gap-2 justify-end">
                     <Zap className="w-3 h-3 text-[#004aad]" />
                     <span className="font-bold text-slate-700 text-sm uppercase">{team.tasks}</span>
@@ -257,19 +200,12 @@ export default function Teams() {
                 </div>
                 <div>
                   <p className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mb-1">Total Score</p>
-                  <motion.p 
-                    initial={{ scale: 1 }}
-                    whileHover={{ scale: 1.1, color: "#003377" }}
-                    className="text-lg font-black text-[#004aad]"
-                  >
-                    {team.points.toLocaleString()}
-                  </motion.p>
+                  <p className="text-lg font-black text-[#004aad]">{team.points.toLocaleString()}</p>
                 </div>
               </div>
             </motion.div>
           ))}
-        </motion.div>
-
+        </div>
       </div>
     </section>
   );

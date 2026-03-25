@@ -49,9 +49,9 @@ function App() {
         <section id="about"><About /></section>
         <section id="videos"><EventVideos /></section>
         <section id="HackathonTimeline"><HackathonTimeline /></section>
+        <section id="EvaluationCriteria"><EvaluationCriteria /></section>
         <section id="teams"><Teams /></section>
         <section id="mentor"><Mentor /></section>
-        <section id="EvaluationCriteria"><EvaluationCriteria /></section>
         <section id="judges"><Judges /></section>
         <section id="department"><Departments /></section>
         <section id="milestones"><Milestones /></section>

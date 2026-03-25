@@ -1,40 +1,36 @@
-
+import React from "react";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 
 export default function Judges() {
-
   const judges = [
     {
-      name: "Dr.Beulah Jeyashree",
+      name: "Dr. Beulah Jeyashree",
       role: "Principal & Secretary",
       company: "Lady Doak College",
       expertise: "Education Leadership & Academic Administration",
-      image: "../judges/judge1.jpg"
+      image: "/judges/judge1.jpg"
     },
     {
-      name: "Mohamed Arsath",
+      name: "Mr. Mohamed Arsath",
       role: "Director of Operation",
       company: "Tarcin",
-      expertise: "Full stack|Business Management|Project Handling",
-      image: "../judges/judge2.jpg"
+      expertise: "Full stack | Business Management | Project Handling",
+      image: "/judges/judge2.jpg"
     },
     {
       name: "Dr. N. Jayachandra",
-      role: "Head of the Department of Computer Science & Associate Professor",
+      role: "HOD of Computer Science",
       company: "Lady Doak College",
-      expertise: "Digital Image Processing",
-      image: "../judges/judge3.jpg"
+      expertise: "Digital Image Processing & AI",
+      image: "/judges/judge3.jpg"
     }
   ];
 
-  // 🔥 LETTER ANIMATION
   const container = {
     hidden: {},
     show: {
-      transition: {
-        staggerChildren: 0.05
-      }
+      transition: { staggerChildren: 0.05 }
     }
   };
 
@@ -50,9 +46,9 @@ export default function Judges() {
   const splitText = (text) => text.split("");
 
   return (
-     <section id="judges" className="py-32 bg-white text-slate-900 relative overflow-hidden font-sans">
-
-      {/* Background */}
+    <section id="judges" className="py-32 bg-white text-slate-900 relative overflow-hidden font-sans border-b-0">
+      
+      {/* Background Grid Pattern */}
       <div 
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{ 
@@ -62,120 +58,127 @@ export default function Judges() {
       />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-
-        {/* 🔥 HEADER */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="text-left mb-24"
-        >
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-[#004aad] text-white px-4 py-1.5 rounded-full mb-6 shadow-md">
-            <Star size={12} className="text-white fill-white animate-pulse" />
-            <p className="text-[10px] tracking-[0.3em] uppercase font-black">
+        
+        {/* HEADER SECTION */}
+        <div className="mb-24 text-left">
+          
+          <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full bg-white border border-slate-200 shadow-sm">
+            <motion.div 
+              animate={{ rotate: [0, 15, -15, 0] }} 
+              transition={{ repeat: Infinity, duration: 2 }}
+            >
+              <Star size={14} className="text-[#004aad] fill-[#004aad]" />
+            </motion.div>
+            <h2 className="text-slate-900 uppercase tracking-[0.2em] font-bold text-[11px]">
               Evaluation Panel
-            </p>
+            </h2>
           </div>
-
-          {/* 🔥 ANIMATED HEADING */}
-          <motion.h2
+          
+          <motion.div
             variants={container}
             initial="hidden"
             whileInView="show"
-            className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9] flex flex-wrap justify-left "
+            viewport={{ once: true }}
+            className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none flex flex-wrap items-baseline"
           >
-           
-            {/* DISTINGUISHED */}
-            {splitText("Distinguished ").map((char, i) => (
-              <motion.span key={i} variants={letter}>
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
-
-            {/* JUDGES */}
-            <span className="text-[#004aad] flex ">
-              {splitText("Judges").map((char, i) => (
-                <motion.span key={i} variants={letter}>
+            {/* "Distinguished" - Black */}
+            <div className="flex mr-4">
+              {splitText("DISTINGUISHED").map((char, i) => (
+                <motion.span key={i} variants={letter} className="inline-block text-slate-900">
                   {char}
                 </motion.span>
               ))}
-            </span>
-            
-          </motion.h2>
+            </div>
 
-          {/* Underline */}
+            {/* "Judges" - Radial Blue Gradient */}
+            <div className="flex">
+              {splitText("JUDGES").map((char, i) => (
+                <motion.span 
+                  key={i} 
+                  variants={letter} 
+                  className="inline-block bg-[radial-gradient(circle,_#2563eb_0%,_#1e3a8a_40%,_#0b1f5e_100%)] bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(37,99,235,0.3)]"
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </div>
+          </motion.div>
           
           <motion.div 
             initial={{ width: 0 }}
-            whileInView={{ width: "120px" }}
-            transition={{ duration: 1 }}
-            className="h-2 bg-[#004aad] mx-left mt-6 rounded-full shadow-lg"
+            whileInView={{ width: "130px" }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="h-[6px] bg-[#004aad] mt-8 rounded-full shadow-lg shadow-blue-200/50" 
           />
-        </motion.div>
-      
+        </div>
 
-        {/* 🔥 CARDS */}
-        <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+        {/* JUDGES GRID */}
+        <div className="grid md:grid-cols-3 gap-10">
           {judges.map((judge, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.15 }}
-              whileHover={{ y: -12 }}
-              className="group relative transition-all duration-500 rounded-[2.5rem]"
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.15, duration: 0.6 }}
+              whileHover={{ y: -15 }}
+              className="group relative"
             >
-              <div className="bg-[#f0f8ff] p-8 rounded-[2.5rem] border border-blue-100 group-hover:bg-[#fcfdff] group-hover:border-[#004aad]/20 group-hover:shadow-2xl group-hover:shadow-blue-900/10 transition-all duration-500 flex flex-col items-center text-center">
-
-                {/* Image */}
-                <div className="relative mb-8">
-                  <div className="absolute inset-0 bg-[#004aad]/5 blur-2xl rounded-full group-hover:bg-[#004aad]/15 transition-colors duration-500" />
-                  <img 
-                    src={judge.image} 
-                    alt={judge.name} 
-                    className="w-40 h-40 rounded-full object-cover relative z-10 border-4 border-white group-hover:border-[#004aad]/20 transition-all grayscale group-hover:grayscale-0"
-                  />
+              <div className="relative bg-[#f0f8ff] group-hover:bg-white p-10 rounded-[3rem] border border-blue-100 group-hover:border-[#004aad]/30 flex flex-col items-center text-center overflow-hidden h-full transition-all duration-500 group-hover:shadow-[0_20px_50px_rgba(0,74,173,0.15)] group-hover:ring-1 group-hover:ring-[#004aad]/20">
+                
+                <div className="relative mb-8 flex justify-center w-full">
+                  <div className="absolute inset-0 bg-[#004aad]/5 blur-3xl rounded-full scale-150 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                  <div className="w-40 h-40 rounded-full border-[6px] border-white group-hover:border-[#004aad]/10 shadow-xl transition-all duration-500 relative z-10 overflow-hidden bg-slate-100">
+                    <img
+                      src={judge.image}
+                      alt={judge.name}
+                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
+                    />
+                  </div>
                 </div>
 
-                {/* Content */}
-                <span className="text-[11px] font-bold text-[#004aad] uppercase tracking-[0.25em] mb-3 block">
-                  {judge.company}
-                </span>
-
-                <h3 className="text-3xl font-black text-slate-800 mb-2 group-hover:text-[#004aad] transition-colors">
-                  {judge.name}
-                </h3>
-
-                <p className="text-slate-500 text-[13px] font-semibold uppercase tracking-wider mb-6">
-                  {judge.role}
-                </p>
-
-                <div className="h-[1px] w-12 bg-blue-100 mx-auto mb-6 group-hover:w-20 group-hover:bg-[#004aad]/30 transition-all duration-500" />
-
-                <div className="bg-white px-5 py-3 rounded-2xl border border-white group-hover:border-[#004aad]/10 shadow-inner">
-                  <p className="text-[11px] text-slate-400 uppercase tracking-widest font-bold mb-1">
-                    Field Expertise
+                <div className="relative z-10 flex flex-col flex-grow w-full">
+                  <span className="text-[10px] font-black text-[#004aad] uppercase tracking-[0.3em] mb-3 block opacity-80">
+                    {judge.company}
+                  </span>
+                  
+                  <h3 className="text-2xl font-black tracking-tight text-slate-800 mb-2 group-hover:text-[#004aad] transition-colors leading-tight">
+                    {judge.name}
+                  </h3>
+                  
+                  <p className="text-slate-500 text-[11px] font-bold uppercase tracking-widest mb-6 min-h-[32px]">
+                    {judge.role}
                   </p>
-                  <p className="text-sm text-slate-700 font-medium">
-                    {judge.expertise}
-                  </p>
+                  
+                  <div className="h-[1px] w-12 bg-[#004aad]/10 mx-auto mb-8 group-hover:w-full group-hover:bg-[#004aad]/20 transition-all duration-700" />
+                  
+                  <div className="bg-white/50 group-hover:bg-slate-50 p-5 rounded-3xl border border-blue-50 group-hover:border-[#004aad]/10 transition-all duration-300 mt-auto">
+                    <p className="text-[10px] text-slate-400 uppercase tracking-widest font-black mb-2">
+                      Field Expertise
+                    </p>
+                    <p className="text-[13px] text-slate-700 font-bold leading-relaxed">
+                      {judge.expertise}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Bottom glow */}
-                <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#004aad]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute bottom-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-[#004aad]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Footer */}
-        <motion.div className="text-center mt-24">
-          <p className="text-slate-400 text-[10px] uppercase tracking-[0.5em] font-black mb-4">
+        {/* FOOTER INFO */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 0.7 }}
+          className="text-center mt-24"
+        >
+          <p className="text-slate-400 text-[10px] uppercase tracking-[0.6em] font-bold mb-4">
             Blind Judging Process • Innovation Metric • Scalability Score
           </p>
-          <div className="inline-block h-[1px] w-16 bg-slate-200" />
+          <div className="inline-block h-[1px] w-20 bg-gradient-to-r from-transparent via-[#004aad]/30 to-transparent" />
         </motion.div>
-
       </div>
     </section>
   );
